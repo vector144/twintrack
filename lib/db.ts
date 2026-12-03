@@ -7,10 +7,8 @@ export type EntryDoc = {
   tokenHash: string;
   name: string;
   socials: Socials;
-  email: string | null;
   me: StoredCard;
   twin: StoredCard;
-  notifiedOf: ObjectId[];
   ipHash: string;
   createdAt: Date;
   updatedAt: Date;

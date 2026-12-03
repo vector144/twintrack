@@ -16,7 +16,6 @@ export default function TwinForm() {
   const [me, setMe] = useState(emptyDraft);
   const [name, setName] = useState("");
   const [socials, setSocials] = useState<Socials>({});
-  const [email, setEmail] = useState("");
   const [editing, setEditing] = useState(false);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
@@ -30,7 +29,6 @@ export default function TwinForm() {
       setMe({ ...emptyDraft(), ...d.me });
       setName(d.name ?? "");
       setSocials(d.socials ?? {});
-      setEmail(d.email ?? "");
     }
     const token = getToken();
     if (token) {
@@ -41,7 +39,6 @@ export default function TwinForm() {
           setMe(cardToDraft(e.me));
           setName(e.name);
           setSocials(e.socials ?? {});
-          setEmail(e.email);
           setEditing(true);
         } else if (r.status === 404) clearToken();
       });
@@ -50,8 +47,8 @@ export default function TwinForm() {
   }, []);
 
   useEffect(() => {
-    if (ready.current && !editing) saveDraft({ twin, me, name, socials, email });
-  }, [twin, me, name, socials, email, editing]);
+    if (ready.current && !editing) saveDraft({ twin, me, name, socials });
+  }, [twin, me, name, socials, editing]);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -71,7 +68,7 @@ export default function TwinForm() {
       method: editing && token ? "PATCH" : "POST",
       token: editing ? token : null,
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: name.trim(), socials: cleaned.socials, email: email.trim(), me: m, twin: t }),
+      body: JSON.stringify({ name: name.trim(), socials: cleaned.socials, me: m, twin: t }),
     });
     setBusy(false);
     if (!res.ok || !res.data) return setMsg(res.error ?? "Couldn't save. Try again.");
@@ -102,10 +99,6 @@ export default function TwinForm() {
             <label className="f full">
               Display name
               <input type="text" value={name} onChange={(e) => setName(e.target.value)} maxLength={40} autoComplete="nickname" />
-            </label>
-            <label className="f full">
-              Email me when my twin shows up <span className="opt">(optional, never shown)</span>
-              <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} maxLength={120} autoComplete="email" />
             </label>
           </div>
           <SocialFields value={socials} onChange={setSocials} />

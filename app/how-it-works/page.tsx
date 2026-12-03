@@ -39,7 +39,7 @@ export default function HowItWorks() {
             </li>
             <li>
               <h2>See your matches</h2>
-              <p>Your matches page lists everyone who lines up, with a detail-by-detail comparison. It checks again every minute while it&rsquo;s open, and an optional email tells you when a strong match arrives.</p>
+              <p>Your matches page lists everyone who lines up, with a detail-by-detail comparison. It checks again every minute while it&rsquo;s open, and the home page tells you how many matches you have when you come back.</p>
             </li>
           </ol>
 
@@ -61,7 +61,7 @@ export default function HowItWorks() {
           <h2 className="sec">Built to keep you safe</h2>
           <ul className="ticks">
             <li>No public list of cards. You only see people who line up with you.</li>
-            <li>Your socials show only at 80% or more, and your email never shows.</li>
+            <li>Your socials show only at 80% or more. No email or phone number needed.</li>
             <li>No accounts and no passwords. A private key in your browser lets you edit or delete your card.</li>
             <li>Limits on how many cards one network can post stop spam.</li>
           </ul>

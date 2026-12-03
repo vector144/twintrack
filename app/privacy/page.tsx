@@ -20,17 +20,15 @@ export default function Privacy() {
           <ul>
             <li><b>Your card:</b> the five details you copy from your Audio Twin card, and the five details you enter about yourself (city, age, star sign, listening time, join date).</li>
             <li><b>How to connect (optional):</b> a display name, and any social usernames you choose to add (Instagram, Snapchat, X, TikTok, Spotify, Discord).</li>
-            <li><b>Email (optional):</b> only if you ask to be told about new matches.</li>
             <li><b>A scrambled network ID:</b> a one-way hash of your IP address, used only to limit spam. We don&rsquo;t store your IP address itself.</li>
           </ul>
-          <p>We don&rsquo;t use advertising trackers or sell data. We don&rsquo;t ask for your Spotify login and can&rsquo;t see your Spotify account.</p>
+          <p>We don&rsquo;t ask for your email or phone number, use advertising trackers, or sell data. We don&rsquo;t ask for your Spotify login and can&rsquo;t see your Spotify account.</p>
 
           <h2>Who can see it</h2>
           <ul>
             <li>There is no public list or search of cards.</li>
             <li>People whose cards line up with yours see your display name and the details from your &ldquo;About you&rdquo; side, so they can compare.</li>
             <li>Your social usernames are shown only to matches at 80% or more. Others only see whether you shared any.</li>
-            <li>Your email is never shown to anyone.</li>
           </ul>
 
           <h2>Your private key</h2>
@@ -43,7 +41,6 @@ export default function Privacy() {
           <ul>
             <li><b>Netlify</b> hosts the site.</li>
             <li><b>MongoDB Atlas</b> stores cards.</li>
-            <li><b>Resend</b> sends match emails, only if you give an email.</li>
             <li><b>Google Fonts</b> serves the typefaces.</li>
           </ul>
 

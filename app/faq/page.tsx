@@ -30,11 +30,11 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Why don't I have a match yet?",
-    a: "Your twin hasn't posted yet. Matches appear the moment they do, so share the site with friends and on your story. If you add an email, we'll tell you when a strong match shows up.",
+    a: "Your twin hasn't posted yet. Matches appear the moment they do, so share the site with friends and on your story. Check back after a day or two, when more people have posted.",
   },
   {
     q: "How do I check back to see if I've matched?",
-    a: "Come back to the site in the same browser: the home page greets you with how many matches you have, and My matches lists them. It checks for new matches every minute while open. On another phone or browser, use the private link from your matches page. Add an email and we'll tell you when a strong match posts.",
+    a: "Come back to the site in the same browser: the home page greets you with how many matches you have, and My matches lists them. It checks for new matches every minute while open. On another phone or browser, use the private link from your matches page. Save that link somewhere safe, like your notes.",
   },
   {
     q: "How do I connect with my twin?",
@@ -42,7 +42,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Who can see my details?",
-    a: "There's no public list of cards. Your card details are only shown to people your card lines up with, and the socials you add only appear when the match is 80% or more. Your email is never shown to anyone.",
+    a: "There's no public list of cards. Your card details are only shown to people your card lines up with, and the socials you add only appear when the match is 80% or more. We never ask for your email or phone number.",
   },
   {
     q: "Do I need an account?",

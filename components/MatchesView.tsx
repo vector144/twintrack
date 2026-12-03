@@ -148,9 +148,7 @@ export default function MatchesView() {
       </p>
       <div className="tools">
         <button className="btn" onClick={() => copy(privateLink, "Private link copied. Save it in your notes.")}>Copy my private link</button>
-        {entry.email ? null : <Link className="ghost" href="/">Add email alerts</Link>}
       </div>
-      {entry.email ? <p className="fine">We&rsquo;ll also email {entry.email} when a strong match posts.</p> : null}
     </section>
   );
 
@@ -200,7 +198,6 @@ export default function MatchesView() {
             <a className="ghost" href={`https://x.com/intent/post?text=${encodeURIComponent(shareText)}`} target="_blank" rel="noopener noreferrer">Post on X</a>
             <button className="ghost" onClick={() => copy(shareText, "Copied. Paste it anywhere.")}>Copy</button>
           </div>
-          {entry.email ? <p className="fine">We&rsquo;ll email {entry.email} when a strong match shows up.</p> : null}
         </div>
       ) : (
         <div className="matches">

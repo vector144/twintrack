@@ -1,8 +1,8 @@
-import { NextResponse, after, type NextRequest } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 import { entries, getDb, type EntryDoc } from "@/lib/db";
 import { bearer, fail, handle, ipHash, newToken, rateLimit, sha256 } from "@/lib/http";
 import { entryInputSchema, toStored } from "@/lib/schema";
-import { findMatches, notifyMatches, publicEntry, publicMatch, type SavedEntry } from "@/lib/service";
+import { findMatches, publicEntry, publicMatch, type SavedEntry } from "@/lib/service";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -28,7 +28,6 @@ async function findByToken(req: NextRequest) {
 
 async function respond(db: Awaited<ReturnType<typeof getDb>>, self: SavedEntry, status = 200, extra: Record<string, unknown> = {}) {
   const ranked = await findMatches(db, self);
-  after(() => notifyMatches(db, self, ranked).catch((e) => console.error("notify", e)));
   return NextResponse.json({ ...extra, entry: publicEntry(self), matches: ranked.map(publicMatch) }, { status, headers: noStore });
 }
 
@@ -40,17 +39,15 @@ export const POST = handle(async (req: NextRequest) => {
   const ip = ipHash(req);
   if (!(await rateLimit(db, `post:${ip}`, 5, 3600))) return fail(429, "Too many cards from your network. Try again in an hour.");
 
-  const { name, socials, email, me, twin } = input.data;
+  const { name, socials, me, twin } = input.data;
   const token = newToken();
   const now = new Date();
   const doc: EntryDoc = {
     tokenHash: sha256(token),
     name,
     socials,
-    email: email || null,
     me: toStored(me),
     twin: toStored(twin),
-    notifiedOf: [],
     ipHash: ip,
     createdAt: now,
     updatedAt: now,
@@ -74,8 +71,8 @@ export const PATCH = handle(async (req: NextRequest) => {
   const input = await parseInput(req);
   if (input.error) return input.error;
   if (!(await rateLimit(found.db, `patch:${ipHash(req)}`, 30, 3600))) return fail(429, "Too many edits. Try again later.");
-  const { name, socials, email, me, twin } = input.data;
-  const set = { name, socials, email: email || null, me: toStored(me), twin: toStored(twin), updatedAt: new Date() };
+  const { name, socials, me, twin } = input.data;
+  const set = { name, socials, me: toStored(me), twin: toStored(twin), updatedAt: new Date() };
   await entries(found.db).updateOne({ _id: found.doc._id }, { $set: set });
   return respond(found.db, { ...found.doc, ...set });
 });

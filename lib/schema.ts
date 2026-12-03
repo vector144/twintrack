@@ -24,7 +24,6 @@ export const entryInputSchema = z.object({
       }
       return r.socials;
     }),
-  email: z.union([z.literal(""), z.email().max(120)]).optional(),
   me: cardSchema,
   twin: cardSchema,
 });

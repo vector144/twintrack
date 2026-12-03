@@ -2,13 +2,12 @@ import type { Db, Filter, ObjectId } from "mongodb";
 import { entries, type EntryDoc } from "./db";
 import { candidateFilter, rank, revealsContact, type Ranked } from "./match";
 import { publicCard } from "./schema";
-import { sendMatchEmail } from "./notify";
 import { hasSocials } from "./socials";
 
 export type SavedEntry = EntryDoc & { _id: ObjectId };
-type Candidate = Pick<SavedEntry, "_id" | "name" | "socials" | "email" | "me" | "twin">;
+type Candidate = Pick<SavedEntry, "_id" | "name" | "socials" | "me" | "twin">;
 
-const PROJECTION = { name: 1, socials: 1, email: 1, me: 1, twin: 1 } as const;
+const PROJECTION = { name: 1, socials: 1, me: 1, twin: 1 } as const;
 const CANDIDATE_LIMIT = 400;
 
 export async function findMatches(db: Db, self: SavedEntry): Promise<Ranked<Candidate>[]> {
@@ -46,22 +45,8 @@ export function publicEntry(e: SavedEntry) {
     id: String(e._id),
     name: e.name,
     socials: e.socials ?? {},
-    email: e.email ?? "",
     me: publicCard(e.me),
     twin: publicCard(e.twin),
     createdAt: e.createdAt.toISOString(),
   };
-}
-
-/** Email people who asked to be told when someone who fits them shows up. Once per pair. */
-export async function notifyMatches(db: Db, self: SavedEntry, ranked: Ranked<Candidate>[]) {
-  const col = entries(db);
-  for (const r of ranked) {
-    if (!r.other.email || !revealsContact(r)) continue;
-    const res = await col.updateOne(
-      { _id: r.other._id, notifiedOf: { $ne: self._id } },
-      { $addToSet: { notifiedOf: self._id } },
-    );
-    if (res.modifiedCount === 1) await sendMatchEmail(r.other.email, r.other.name);
-  }
 }

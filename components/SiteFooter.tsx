@@ -4,7 +4,7 @@ export default function SiteFooter() {
   return (
     <footer className="band">
       <div className="wrap foot">
-        <p><b>Privacy.</b> Nobody can browse a list of cards. Your socials are only shown to people who match you at 80% or more, and your email is never shown. Remove your card at any time from My matches.</p>
+        <p><b>Privacy.</b> Nobody can browse a list of cards. Your socials are only shown to people who match you at 80% or more. Remove your card at any time from My matches.</p>
         <p className="links">
           <Link href="/">Find my twin</Link>
           <Link href="/how-it-works">How it works</Link>

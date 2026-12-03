@@ -17,7 +17,7 @@ export type PublicMatch = {
   socials: Socials | null;
 };
 
-export type PublicEntry = { id: string; name: string; socials: Socials; email: string; me: Card; twin: Card; createdAt: string };
+export type PublicEntry = { id: string; name: string; socials: Socials; me: Card; twin: Card; createdAt: string };
 export type EntryResponse = { entry: PublicEntry; matches: PublicMatch[]; token?: string };
 
 export const emptyDraft = (): Draft => ({ age: "", sign: "", city: "", listens: "", joinMonth: "", joinYear: "" });
@@ -65,7 +65,7 @@ export const getToken = () => store.get(TOKEN_KEY);
 export const setToken = (t: string) => store.set(TOKEN_KEY, t);
 export const clearToken = () => store.del(TOKEN_KEY);
 
-export type SavedDraft = { twin: Draft; me: Draft; name: string; socials?: Socials; email: string };
+export type SavedDraft = { twin: Draft; me: Draft; name: string; socials?: Socials };
 export const loadDraft = (): SavedDraft | null => {
   try { return JSON.parse(store.get(DRAFT_KEY) || "null"); } catch { return null; }
 };
