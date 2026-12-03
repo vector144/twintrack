@@ -293,3 +293,10 @@ html { scroll-behavior: smooth; scroll-padding-top: 16px; }
 .cmp .miss .mk { color: var(--muted); }
 .cmp .ck { font-weight: 700; color: var(--muted); font-size: 14px; }
 .cmp em { font-style: normal; color: var(--muted); }
+
+/* Maker links */
+.maker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 4px 0 18px; }
+.maker > span { margin-right: 4px; }
+.maker a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; background: var(--night); color: var(--nightInk); text-decoration: none; font-weight: 700; font-size: 14px; }
+.maker a span { font-weight: 400; opacity: .75; }
+.maker a:hover { background: #2a3cff; color: #fff; }
