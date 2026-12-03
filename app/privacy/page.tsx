@@ -22,7 +22,6 @@ export default function Privacy() {
             <li><b>How to connect (optional):</b> a display name, and any social usernames you choose to add (Instagram, Snapchat, X, TikTok, Spotify, Discord).</li>
             <li><b>A scrambled network ID:</b> a one-way hash of your IP address, used only to limit spam. We don&rsquo;t store your IP address itself.</li>
           </ul>
-          <p>We also keep simple totals (visits, cards posted, twins who found each other) to show on the home page. They&rsquo;re counts only, not linked to you.</p>
           <p>We don&rsquo;t ask for your email or phone number, use advertising trackers, or sell data. We don&rsquo;t ask for your Spotify login and can&rsquo;t see your Spotify account.</p>
 
           <h2>Who can see it</h2>

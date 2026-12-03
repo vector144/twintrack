@@ -293,9 +293,3 @@ html { scroll-behavior: smooth; scroll-padding-top: 16px; }
 .cmp .miss .mk { color: var(--muted); }
 .cmp .ck { font-weight: 700; color: var(--muted); font-size: 14px; }
 .cmp em { font-style: normal; color: var(--muted); }
-
-/* Live stats */
-.stat.live { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; font-weight: 500; }
-.stat .si { white-space: nowrap; }
-.pulse { width: 10px; height: 10px; border-radius: 50%; background: #0fb15d; box-shadow: 0 0 0 0 rgba(15, 177, 93, .6); align-self: center; margin-right: 4px; flex: none; }
-@media (prefers-reduced-motion: no-preference) { .pulse { animation: pulse 2s infinite; } @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(15, 177, 93, 0); } 100% { box-shadow: 0 0 0 0 rgba(15, 177, 93, 0); } } }

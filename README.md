@@ -39,7 +39,6 @@ Indexes are created automatically on first request.
 | GET | `/api/entries` | `Bearer <token>` | Your card + matches |
 | PATCH | `/api/entries` | `Bearer <token>` | Update your card |
 | DELETE | `/api/entries` | `Bearer <token>` | Remove your card |
-| GET | `/api/stats` | none | Card count (cached 60s) |
 
 ## Tests
 

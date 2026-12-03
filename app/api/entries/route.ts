@@ -1,5 +1,4 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { bump } from "@/lib/counters";
 import { entries, getDb, type EntryDoc } from "@/lib/db";
 import { bearer, fail, handle, ipHash, newToken, rateLimit, sha256 } from "@/lib/http";
 import { entryInputSchema, toStored } from "@/lib/schema";
@@ -29,8 +28,6 @@ async function findByToken(req: NextRequest) {
 
 async function respond(db: Awaited<ReturnType<typeof getDb>>, self: SavedEntry, status = 200, extra: Record<string, unknown> = {}) {
   const ranked = await findMatches(db, self);
-  // A new card that completes two-way matches means those twins just found each other.
-  if (status === 201) await bump(db, "pairs", ranked.filter((r) => r.kind === "two-way").length);
   return NextResponse.json({ ...extra, entry: publicEntry(self), matches: ranked.map(publicMatch) }, { status, headers: noStore });
 }
 

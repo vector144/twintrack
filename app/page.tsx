@@ -4,7 +4,6 @@ import SiteFooter from "@/components/SiteFooter";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import MatchDemo from "@/components/MatchDemo";
 import ReturnBanner from "@/components/ReturnBanner";
-import Stats from "@/components/Stats";
 import TwinForm from "@/components/TwinForm";
 
 const JSONLD = {
@@ -37,7 +36,6 @@ export default function Home() {
                 <a className="btn" href="#find">Find my twin</a>
                 <Link className="ghost" href="/how-it-works">How it works</Link>
               </div>
-              <Stats />
               <p className="fine">Fan-made. Not affiliated with Spotify.</p>
             </div>
           </div>
