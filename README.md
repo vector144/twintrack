@@ -9,6 +9,8 @@ Your Wrapped **Audio Twin** card describes a real person. Post what your card sa
 - **Abuse limits**: per-IP rate limits stored in MongoDB (TTL-expired).
 - **Coming back**: a welcome-back banner shows the match count; a private link restores the card on any device.
 
+Live: https://findspotifytwin.netlify.app
+
 Stack: Next.js 16 (App Router) + TypeScript + MongoDB. Fan-made, not affiliated with Spotify.
 
 ## Run locally
