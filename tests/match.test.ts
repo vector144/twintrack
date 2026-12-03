@@ -45,3 +45,27 @@ describe("rank", () => {
     expect(classify(0.6, 0.6)).toBe("partial");
   });
 });
+
+import { cleanHandle, cleanSocials } from "../lib/socials";
+
+describe("cleanHandle", () => {
+  it("accepts usernames, @handles and profile links", () => {
+    expect(cleanHandle("instagram", "@satish.k")).toBe("satish.k");
+    expect(cleanHandle("instagram", "https://www.instagram.com/satish.k/?hl=en")).toBe("satish.k");
+    expect(cleanHandle("x", "twitter.com/vector144")).toBe("vector144");
+    expect(cleanHandle("tiktok", "https://www.tiktok.com/@dance.cat")).toBe("dance.cat");
+    expect(cleanHandle("snapchat", "https://www.snapchat.com/add/satish_k")).toBe("satish_k");
+    expect(cleanHandle("spotify", "https://open.spotify.com/user/31abcxyz?si=123")).toBe("31abcxyz");
+    expect(cleanHandle("discord", "Satish.K")).toBe("satish.k");
+    expect(cleanHandle("instagram", "   ")).toBe("");
+  });
+  it("rejects junk and script injection", () => {
+    expect(cleanHandle("instagram", "not a handle!")).toBeNull();
+    expect(cleanHandle("x", "javascript:alert(1)")).toBeNull();
+    expect(cleanHandle("spotify", "https://open.spotify.com/playlist/abc")).toBeNull();
+  });
+  it("cleans a whole set and reports the first bad one", () => {
+    expect(cleanSocials({ instagram: "@a.b", x: "" })).toEqual({ socials: { instagram: "a.b" } });
+    expect(cleanSocials({ instagram: "ok", tiktok: "bad handle" })).toEqual({ error: "tiktok" });
+  });
+});

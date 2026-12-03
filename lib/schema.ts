@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { FIRST_YEAR, LAST_YEAR, LISTENS, SIGNS } from "./constants";
+import { cleanSocials, PLATFORMS, type Socials } from "./socials";
 
 export const cardSchema = z.object({
   age: z.number().int().min(13).max(100),
@@ -12,7 +13,17 @@ export const cardSchema = z.object({
 
 export const entryInputSchema = z.object({
   name: z.string().trim().min(1).max(40),
-  contact: z.string().trim().min(2).max(80),
+  socials: z
+    .record(z.string(), z.string().max(200))
+    .optional()
+    .transform((v, ctx): Socials => {
+      const r = cleanSocials(v ?? {});
+      if ("error" in r) {
+        ctx.addIssue({ code: "custom", message: `that ${PLATFORMS[r.error].label} username doesn't look right` });
+        return z.NEVER;
+      }
+      return r.socials;
+    }),
   email: z.union([z.literal(""), z.email().max(120)]).optional(),
   me: cardSchema,
   twin: cardSchema,

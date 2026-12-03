@@ -35,7 +35,7 @@ export default function HowItWorks() {
             </li>
             <li>
               <h2>Fill in &ldquo;About you&rdquo;</h2>
-              <p>Your twin got a card about you. Add your own five details, the way their card would show them, so they can find you too. Add a display name and a handle where they can reach you.</p>
+              <p>Your twin got a card about you. Add your own five details, the way their card would show them, so they can find you too. Add a display name and, optionally, your socials (Instagram, Snapchat, X, TikTok, Spotify or Discord) so they can reach you.</p>
             </li>
             <li>
               <h2>See your matches</h2>
@@ -53,15 +53,15 @@ export default function HowItWorks() {
           </div>
 
           <div className="kinds">
-            <div><Venn score={95} /><h3>Two-way match</h3><p>Both scores are 70 or more. You almost certainly have each other&rsquo;s cards. Handles are shared.</p></div>
-            <div><Venn score={80} /><h3>One-way match</h3><p>One score is 70 or more. Their card might describe someone else, or a detail was entered differently. Handles are shared from 80.</p></div>
-            <div><Venn score={60} /><h3>Close</h3><p>Some details line up. Shown so you can spot a typo, but handles stay hidden.</p></div>
+            <div><Venn score={95} /><h3>Two-way match</h3><p>Both scores are 70 or more. You almost certainly have each other&rsquo;s cards. You can message each other straight away.</p></div>
+            <div><Venn score={80} /><h3>One-way match</h3><p>One score is 70 or more. Their card might describe someone else, or a detail was entered differently. Socials unlock from 80.</p></div>
+            <div><Venn score={60} /><h3>Close</h3><p>Some details line up. Shown so you can spot a typo, but socials stay hidden.</p></div>
           </div>
 
           <h2 className="sec">Built to keep you safe</h2>
           <ul className="ticks">
             <li>No public list of cards. You only see people who line up with you.</li>
-            <li>Your handle shows only at 80% or more, and your email never shows.</li>
+            <li>Your socials show only at 80% or more, and your email never shows.</li>
             <li>No accounts and no passwords. A private key in your browser lets you edit or delete your card.</li>
             <li>Limits on how many cards one network can post stop spam.</li>
           </ul>

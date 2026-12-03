@@ -14,7 +14,8 @@ async function parseInput(req: NextRequest) {
   const parsed = entryInputSchema.safeParse(body);
   if (parsed.success) return { data: parsed.data };
   const issue = parsed.error.issues[0];
-  return { error: fail(400, `Check ${issue?.path.join(".") || "the form"}: ${issue?.message ?? "invalid"}`) };
+  const msg = issue?.path[0] === "socials" ? `Check your socials: ${issue.message}.` : `Check ${issue?.path.join(".") || "the form"}: ${issue?.message ?? "invalid"}`;
+  return { error: fail(400, msg) };
 }
 
 async function findByToken(req: NextRequest) {
@@ -39,13 +40,13 @@ export const POST = handle(async (req: NextRequest) => {
   const ip = ipHash(req);
   if (!(await rateLimit(db, `post:${ip}`, 5, 3600))) return fail(429, "Too many cards from your network. Try again in an hour.");
 
-  const { name, contact, email, me, twin } = input.data;
+  const { name, socials, email, me, twin } = input.data;
   const token = newToken();
   const now = new Date();
   const doc: EntryDoc = {
     tokenHash: sha256(token),
     name,
-    contact,
+    socials,
     email: email || null,
     me: toStored(me),
     twin: toStored(twin),
@@ -73,8 +74,8 @@ export const PATCH = handle(async (req: NextRequest) => {
   const input = await parseInput(req);
   if (input.error) return input.error;
   if (!(await rateLimit(found.db, `patch:${ipHash(req)}`, 30, 3600))) return fail(429, "Too many edits. Try again later.");
-  const { name, contact, email, me, twin } = input.data;
-  const set = { name, contact, email: email || null, me: toStored(me), twin: toStored(twin), updatedAt: new Date() };
+  const { name, socials, email, me, twin } = input.data;
+  const set = { name, socials, email: email || null, me: toStored(me), twin: toStored(twin), updatedAt: new Date() };
   await entries(found.db).updateOne({ _id: found.doc._id }, { $set: set });
   return respond(found.db, { ...found.doc, ...set });
 });

@@ -3,6 +3,7 @@ import { SiteNav } from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import MatchDemo from "@/components/MatchDemo";
+import ReturnBanner from "@/components/ReturnBanner";
 import Stats from "@/components/Stats";
 import TwinForm from "@/components/TwinForm";
 
@@ -23,6 +24,7 @@ export default function Home() {
       <header className="hero band">
         <div className="wrap">
           <SiteNav />
+          <ReturnBanner />
           <div className="heroGrid">
             <h1 className="htitle">Your Wrapped card describes a stranger. Let&rsquo;s find them.</h1>
             <MatchDemo />

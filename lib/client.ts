@@ -1,5 +1,6 @@
 import { DRAFT_KEY, TOKEN_KEY } from "./constants";
 import type { Card } from "./schema";
+import type { Socials } from "./socials";
 
 /** Form state: everything is a string while the person types. */
 export type Draft = { age: string; sign: string; city: string; listens: string; joinMonth: string; joinYear: string };
@@ -12,10 +13,11 @@ export type PublicMatch = {
   backward: number;
   fields: { city: number; age: number; sign: number; listens: number; joined: number };
   them: Card;
-  contact: string | null;
+  sharesSocials: boolean;
+  socials: Socials | null;
 };
 
-export type PublicEntry = { id: string; name: string; contact: string; email: string; me: Card; twin: Card; createdAt: string };
+export type PublicEntry = { id: string; name: string; socials: Socials; email: string; me: Card; twin: Card; createdAt: string };
 export type EntryResponse = { entry: PublicEntry; matches: PublicMatch[]; token?: string };
 
 export const emptyDraft = (): Draft => ({ age: "", sign: "", city: "", listens: "", joinMonth: "", joinYear: "" });
@@ -63,7 +65,7 @@ export const getToken = () => store.get(TOKEN_KEY);
 export const setToken = (t: string) => store.set(TOKEN_KEY, t);
 export const clearToken = () => store.del(TOKEN_KEY);
 
-export type SavedDraft = { twin: Draft; me: Draft; name: string; contact: string; email: string };
+export type SavedDraft = { twin: Draft; me: Draft; name: string; socials?: Socials; email: string };
 export const loadDraft = (): SavedDraft | null => {
   try { return JSON.parse(store.get(DRAFT_KEY) || "null"); } catch { return null; }
 };

@@ -1,11 +1,12 @@
 import { MongoClient, type Db, type ObjectId } from "mongodb";
 import type { StoredCard } from "./schema";
+import type { Socials } from "./socials";
 
 export type EntryDoc = {
   _id?: ObjectId;
   tokenHash: string;
   name: string;
-  contact: string;
+  socials: Socials;
   email: string | null;
   me: StoredCard;
   twin: StoredCard;

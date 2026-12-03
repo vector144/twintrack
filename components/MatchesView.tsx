@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import Venn from "./Venn";
+import SocialIcon from "./SocialIcon";
+import { PLATFORMS, SOCIALS, hasSocials, type Socials } from "@/lib/socials";
 import { api, clearToken, getToken, setToken, type EntryResponse, type PublicMatch } from "@/lib/client";
 import { MONTHS } from "@/lib/constants";
 import type { Card } from "@/lib/schema";
@@ -16,7 +18,38 @@ const KIND: Record<PublicMatch["kind"], string> = {
 
 const joined = (c: Card) => (c.joinMonth ? `${MONTHS[c.joinMonth - 1]} ` : "") + c.joinYear;
 const summary = (c: Card) => `${c.age} · ${c.sign} · near ${c.city} · ${c.listens.toLowerCase()} · joined ${joined(c)}`;
-const mark = (v: number) => (v >= 1 ? <span className="hit">✓</span> : v > 0 ? <span className="hit">≈</span> : <span className="miss">✕</span>);
+
+const HELLO = "Hey! I think you're my Spotify Wrapped Audio Twin. Found you on Twintrack. What have you been listening to lately?";
+
+function Connect({ socials, onCopy }: { socials: Socials; onCopy: (text: string, done: string) => void }) {
+  return (
+    <div className="reachBox">
+      <div className="sbtns">
+        {SOCIALS.filter((k) => socials[k]).map((k) => {
+          const u = socials[k] as string;
+          const url = PLATFORMS[k].url(u);
+          const inner = (
+            <>
+              <SocialIcon name={k} />
+              <span>
+                {PLATFORMS[k].action}
+                <small>{k === "spotify" ? "Spotify profile" : `@${u}`}</small>
+              </span>
+            </>
+          );
+          return url ? (
+            <a key={k} className="sbtn" href={url} target="_blank" rel="noopener noreferrer">{inner}</a>
+          ) : (
+            <button key={k} type="button" className="sbtn" onClick={() => onCopy(u, `Discord username ${u} copied.`)}>{inner}</button>
+          );
+        })}
+      </div>
+      <button type="button" className="linkish" onClick={() => onCopy(HELLO, "Opening message copied. Paste it in your DM.")}>
+        Copy an opening message
+      </button>
+    </div>
+  );
+}
 
 export default function MatchesView() {
   const [token, setTok] = useState<string | null>(null);
@@ -25,6 +58,7 @@ export default function MatchesView() {
   const [error, setError] = useState("");
   const [note, setNote] = useState("");
   const [confirming, setConfirming] = useState(false);
+  const [justPosted, setJustPosted] = useState(false);
 
   const load = useCallback(async (t: string) => {
     const r = await api<EntryResponse>("/api/entries", { token: t });
@@ -42,6 +76,11 @@ export default function MatchesView() {
 
   useEffect(() => {
     // A private link (#t=…) restores the card on a new device.
+    if (location.hash === "#new") {
+      setJustPosted(true);
+      window.scrollTo(0, 0);
+      history.replaceState(null, "", location.pathname);
+    }
     const m = location.hash.match(/^#t=([\w-]{20,100})$/);
     if (m) {
       setToken(m[1]);
@@ -100,8 +139,24 @@ export default function MatchesView() {
   const shareText = `Got your Spotify Wrapped Audio Twin card? Post it and find the real person: ${site}`;
   const privateLink = `${site}/me#t=${token}`;
 
+  const saveBox = (
+    <section className={`private${justPosted ? " first" : ""}`}>
+      <h3>{justPosted ? "Your card is live. Save your way back" : "Open this on another device"}</h3>
+      <p>
+        This page remembers you in this browser. To check back from another phone or browser, or if you clear your history,
+        use your private link. Anyone with it can edit or remove your card, so keep it to yourself.
+      </p>
+      <div className="tools">
+        <button className="btn" onClick={() => copy(privateLink, "Private link copied. Save it in your notes.")}>Copy my private link</button>
+        {entry.email ? null : <Link className="ghost" href="/">Add email alerts</Link>}
+      </div>
+      {entry.email ? <p className="fine">We&rsquo;ll also email {entry.email} when a strong match posts.</p> : null}
+    </section>
+  );
+
   return (
     <>
+      {justPosted ? saveBox : null}
       <section className="mine">
         <div>
           <p className="l">Your card is looking for</p>
@@ -110,6 +165,14 @@ export default function MatchesView() {
         <div>
           <p className="l">Your twin will see</p>
           <p>{summary(entry.me)}</p>
+        </div>
+        <div>
+          <p className="l">Ways to connect</p>
+          <p>
+            {hasSocials(entry.socials)
+              ? SOCIALS.filter((k) => entry.socials[k]).map((k) => PLATFORMS[k].label).join(", ")
+              : <>None yet. <Link href="/">Add your socials</Link> so your twin can reach you.</>}
+          </p>
         </div>
         <div className="tools">
           <Link className="ghost" href="/">Edit my card</Link>
@@ -160,19 +223,24 @@ export default function MatchesView() {
                   <p className="who">
                     Your card vs them <b>{m.forward}%</b> · Their card vs you <b>{m.backward}%</b>
                   </p>
-                  <p className="reach">
-                    {m.contact ? <>Reach them: <b>{m.contact}</b></> : "Their contact shows once the match reaches 80%."}
-                  </p>
-                  <div className="scroll">
-                    <table className="stack">
-                      <thead><tr><th>Detail</th><th>Your card says</th><th>They say</th><th>Match</th></tr></thead>
-                      <tbody>
-                        {rows.map(([k, a, b, v]) => (
-                          <tr key={k}><td className="k" data-l="Detail">{k}</td><td data-l="Your card says">{a}</td><td data-l="They say">{b}</td><td data-l="Match">{mark(v)}</td></tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
+                  {m.socials ? (
+                    <Connect socials={m.socials} onCopy={copy} />
+                  ) : (
+                    <p className="reach">
+                      {m.sharesSocials
+                        ? "They shared ways to connect. They unlock when the match reaches 80%."
+                        : "They didn't share any socials. Make sure yours are added so they can reach you."}
+                    </p>
+                  )}
+                  <ul className="cmp">
+                    {rows.map(([k, a, b, v]) => (
+                      <li key={k} className={v >= 1 ? "hit" : v > 0 ? "near" : "miss"}>
+                        <span className="mk" aria-label={v >= 1 ? "Matches" : v > 0 ? "Close" : "Different"}>{v >= 1 ? "✓" : v > 0 ? "≈" : "✕"}</span>
+                        <span className="ck">{k}</span>
+                        <span className="cv">{a === b ? a : <>{a} <em>· they say {b}</em></>}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </article>
             );
@@ -180,13 +248,7 @@ export default function MatchesView() {
         </div>
       )}
 
-      <section className="private">
-        <h3>Open this on another device</h3>
-        <p>This private link is the key to your card. Anyone with it can edit or remove your card, so keep it to yourself.</p>
-        <div className="tools">
-          <button className="ghost" onClick={() => copy(privateLink, "Private link copied.")}>Copy my private link</button>
-        </div>
-      </section>
+      {justPosted ? null : saveBox}
       <p className="status" role="status" aria-live="polite">{note}</p>
     </>
   );

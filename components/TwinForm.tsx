@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import CardFields from "./CardFields";
+import SocialFields from "./SocialFields";
+import { cleanSocials, PLATFORMS, type Socials } from "@/lib/socials";
 import {
   api, cardToDraft, clearDraft, draftToCard, emptyDraft, getToken, loadDraft, saveDraft, setToken, clearToken,
   type EntryResponse,
@@ -13,7 +15,7 @@ export default function TwinForm() {
   const [twin, setTwin] = useState(emptyDraft);
   const [me, setMe] = useState(emptyDraft);
   const [name, setName] = useState("");
-  const [contact, setContact] = useState("");
+  const [socials, setSocials] = useState<Socials>({});
   const [email, setEmail] = useState("");
   const [editing, setEditing] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -27,7 +29,7 @@ export default function TwinForm() {
       setTwin({ ...emptyDraft(), ...d.twin });
       setMe({ ...emptyDraft(), ...d.me });
       setName(d.name ?? "");
-      setContact(d.contact ?? "");
+      setSocials(d.socials ?? {});
       setEmail(d.email ?? "");
     }
     const token = getToken();
@@ -38,7 +40,7 @@ export default function TwinForm() {
           setTwin(cardToDraft(e.twin));
           setMe(cardToDraft(e.me));
           setName(e.name);
-          setContact(e.contact);
+          setSocials(e.socials ?? {});
           setEmail(e.email);
           setEditing(true);
         } else if (r.status === 404) clearToken();
@@ -48,8 +50,8 @@ export default function TwinForm() {
   }, []);
 
   useEffect(() => {
-    if (ready.current && !editing) saveDraft({ twin, me, name, contact, email });
-  }, [twin, me, name, contact, email, editing]);
+    if (ready.current && !editing) saveDraft({ twin, me, name, socials, email });
+  }, [twin, me, name, socials, email, editing]);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -59,7 +61,8 @@ export default function TwinForm() {
     const m = draftToCard(me, "about you");
     if (typeof m === "string") return setMsg(m);
     if (!name.trim()) return setMsg("Add a display name.");
-    if (contact.trim().length < 2) return setMsg("Add how your twin can reach you, like an Instagram handle.");
+    const cleaned = cleanSocials(socials);
+    if ("error" in cleaned) return setMsg(`That ${PLATFORMS[cleaned.error].label} username doesn't look right.`);
 
     setBusy(true);
     setMsg(editing ? "Saving…" : "Posting your card…");
@@ -68,13 +71,13 @@ export default function TwinForm() {
       method: editing && token ? "PATCH" : "POST",
       token: editing ? token : null,
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: name.trim(), contact: contact.trim(), email: email.trim(), me: m, twin: t }),
+      body: JSON.stringify({ name: name.trim(), socials: cleaned.socials, email: email.trim(), me: m, twin: t }),
     });
     setBusy(false);
     if (!res.ok || !res.data) return setMsg(res.error ?? "Couldn't save. Try again.");
     if (res.data.token) setToken(res.data.token);
     clearDraft();
-    router.push("/me");
+    router.push(res.data.token ? "/me#new" : "/me");
   }
 
   return (
@@ -96,20 +99,16 @@ export default function TwinForm() {
           <p className="sub">What your twin&rsquo;s Wrapped card would show about you.</p>
           <CardFields id="m" value={me} onChange={setMe} cityHint="Jodhpur, India" />
           <div className="fields contact">
-            <label className="f">
+            <label className="f full">
               Display name
               <input type="text" value={name} onChange={(e) => setName(e.target.value)} maxLength={40} autoComplete="nickname" />
-            </label>
-            <label className="f">
-              How to reach you
-              <input type="text" value={contact} onChange={(e) => setContact(e.target.value)} maxLength={80} placeholder="@instagram" />
             </label>
             <label className="f full">
               Email me when my twin shows up <span className="opt">(optional, never shown)</span>
               <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} maxLength={120} autoComplete="email" />
             </label>
           </div>
-          <p className="fine">Your handle is only shown to people who match you at 80% or more.</p>
+          <SocialFields value={socials} onChange={setSocials} />
         </section>
       </div>
       <div className="go">

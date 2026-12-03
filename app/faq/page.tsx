@@ -22,7 +22,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "How do I find my Audio Twin on Twintrack?",
-    a: "Open your Wrapped, go to your Audio Twin card and copy the details into the \"Their card says\" side. Then fill in \"About you\" with your own city, age, star sign, listening time and join date, and add a name and a handle. Post it, and your matches page shows anyone who lines up.",
+    a: "Open your Wrapped, go to your Audio Twin card and copy the details into the \"Their card says\" side. Then fill in \"About you\" with your own city, age, star sign, listening time and join date, add a display name and, if you like, your socials. Post it, and your matches page shows anyone who lines up.",
   },
   {
     q: "How does the matching work?",
@@ -33,8 +33,16 @@ const FAQ: { q: string; a: string }[] = [
     a: "Your twin hasn't posted yet. Matches appear the moment they do, so share the site with friends and on your story. If you add an email, we'll tell you when a strong match shows up.",
   },
   {
+    q: "How do I check back to see if I've matched?",
+    a: "Come back to the site in the same browser: the home page greets you with how many matches you have, and My matches lists them. It checks for new matches every minute while open. On another phone or browser, use the private link from your matches page. Add an email and we'll tell you when a strong match posts.",
+  },
+  {
+    q: "How do I connect with my twin?",
+    a: "Add any of Instagram, Snapchat, X, TikTok, Spotify or Discord in the optional Connect section. When you match at 80% or more, you each see buttons to message or follow the other, plus a ready-made opening message to copy. All of it is optional.",
+  },
+  {
     q: "Who can see my details?",
-    a: "There's no public list of cards. Your card details are only shown to people your card lines up with, and your handle only appears when the match is 80% or more. Your email is never shown to anyone.",
+    a: "There's no public list of cards. Your card details are only shown to people your card lines up with, and the socials you add only appear when the match is 80% or more. Your email is never shown to anyone.",
   },
   {
     q: "Do I need an account?",

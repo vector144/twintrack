@@ -19,7 +19,7 @@ export default function Privacy() {
           <h2>What we collect</h2>
           <ul>
             <li><b>Your card:</b> the five details you copy from your Audio Twin card, and the five details you enter about yourself (city, age, star sign, listening time, join date).</li>
-            <li><b>How to reach you:</b> a display name and a contact handle you choose.</li>
+            <li><b>How to connect (optional):</b> a display name, and any social usernames you choose to add (Instagram, Snapchat, X, TikTok, Spotify, Discord).</li>
             <li><b>Email (optional):</b> only if you ask to be told about new matches.</li>
             <li><b>A scrambled network ID:</b> a one-way hash of your IP address, used only to limit spam. We don&rsquo;t store your IP address itself.</li>
           </ul>
@@ -29,7 +29,7 @@ export default function Privacy() {
           <ul>
             <li>There is no public list or search of cards.</li>
             <li>People whose cards line up with yours see your display name and the details from your &ldquo;About you&rdquo; side, so they can compare.</li>
-            <li>Your contact handle is shown only to matches at 80% or more.</li>
+            <li>Your social usernames are shown only to matches at 80% or more. Others only see whether you shared any.</li>
             <li>Your email is never shown to anyone.</li>
           </ul>
 
